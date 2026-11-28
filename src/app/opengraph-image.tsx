@@ -10,7 +10,6 @@ const theme = resumeConfig.imageTheme;
 
 export const alt = 'Professional Résumé';
 export const contentType = 'image/png';
-export const runtime = 'nodejs';
 export const size = {
   width: 1200,
   height: 630,

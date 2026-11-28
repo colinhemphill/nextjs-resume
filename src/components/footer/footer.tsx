@@ -4,6 +4,11 @@ import { Button } from '@src/components/button/button';
 import { fullName } from '@src/helpers/utilities';
 import { ReactNode } from 'react';
 
+const currentYear = new Intl.DateTimeFormat('en', {
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format();
+
 export default function Footer(): ReactNode {
   return (
     <footer className="border-neutral-6 bg-neutral-2 text-neutral-12 border-t py-12">
@@ -28,7 +33,7 @@ export default function Footer(): ReactNode {
 
         <div className="space-y-1">
           <div>
-            Copyright © {new Date().getFullYear()} {fullName}
+            Copyright © {currentYear} {fullName}
           </div>
           <div className="text-sm">
             This résumé was generated with{' '}

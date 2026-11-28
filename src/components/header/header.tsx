@@ -3,7 +3,7 @@ import { Heading } from '@src/components/heading/heading';
 import PDFDownloadButton from '@src/components/pdf/pdf-download-button';
 import { ThemeToggle } from '@src/components/theme-toggle/theme-toggle';
 import { fullName } from '@src/helpers/utilities';
-import { ReactNode } from 'react';
+import { ReactNode, Suspense } from 'react';
 
 export default function Header(): ReactNode {
   return (
@@ -16,7 +16,11 @@ export default function Header(): ReactNode {
               {personal.title}
             </Heading>
           </div>
-          <PDFDownloadButton />
+          <Suspense
+            fallback={<div className="bg-accent-6 h-13 w-70.5 rounded-md" />}
+          >
+            <PDFDownloadButton />
+          </Suspense>
           <ThemeToggle
             buttonTextVisible={false}
             labelButton="Select theme"

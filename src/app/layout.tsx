@@ -7,7 +7,6 @@ import { cn, fullName } from '@src/helpers/utilities';
 import { Metadata, Viewport } from 'next';
 import { ThemeProvider } from 'next-themes';
 import { Albert_Sans, JetBrains_Mono } from 'next/font/google';
-import { headers } from 'next/headers';
 import { PropsWithChildren, ReactNode } from 'react';
 
 const albert = Albert_Sans({
@@ -23,9 +22,9 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const generateMetadata = async (): Promise<Metadata> => {
-  const requestHeaders = await headers();
-  const host = requestHeaders.get('host');
-  const baseURL = `${protocol}://${host ?? deployURL ?? ''}`;
+  'use cache';
+
+  const baseURL = `${protocol}://${deployURL ?? ''}`;
   const siteName = `${fullName} Professional Résumé`;
   const title = `Résumé | ${fullName}`;
   const description = `Professional résumé for ${fullName}.`;
@@ -37,7 +36,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
     description,
     generator: 'Next.js',
     keywords: ['resume', fullName, 'next.js', 'pdf'],
-    metadataBase: new URL(baseURL),
+    metadataBase: deployURL ? baseURL : undefined,
     openGraph: {
       type: 'profile',
       firstName: personal.givenName,
@@ -62,7 +61,9 @@ export const viewport: Viewport = {
   width: 'device-width',
 };
 
-export default function RootLayout({ children }: PropsWithChildren): ReactNode {
+export default async function RootLayout({
+  children,
+}: PropsWithChildren): Promise<ReactNode> {
   return (
     <html
       lang="en"
