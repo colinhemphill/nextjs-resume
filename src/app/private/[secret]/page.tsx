@@ -9,6 +9,7 @@ import { PageProperties } from '@src/types/page-properties';
 import { notFound } from 'next/navigation';
 import { ReactNode } from 'react';
 
+export const instant = false;
 const privateKey = process.env.PRIVATE_KEY;
 
 export default async function Page(
