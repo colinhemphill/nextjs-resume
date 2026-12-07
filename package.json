@@ -64,7 +64,7 @@
     "babel-plugin-react-compiler": "1.0.0",
     "bun-types": "1.4.5",
     "knip": "6.48.0",
-    "oxfmt": "0.80.0",
+    "oxfmt": "0.82.0",
     "oxlint": "1.95.0",
     "postcss": "8.5.34",
     "syncpack": "15.3.4",
