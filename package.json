@@ -63,7 +63,7 @@
     "@types/react": "19.3.3",
     "babel-plugin-react-compiler": "1.0.0",
     "bun-types": "1.4.5",
-    "knip": "6.48.0",
+    "knip": "6.55.0",
     "oxfmt": "0.80.0",
     "oxlint": "1.95.0",
     "postcss": "8.5.34",
