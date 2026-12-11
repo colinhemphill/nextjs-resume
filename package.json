@@ -66,7 +66,7 @@
     "knip": "6.48.0",
     "oxfmt": "0.80.0",
     "oxlint": "1.95.0",
-    "postcss": "8.5.34",
+    "postcss": "8.5.35",
     "syncpack": "15.3.4",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2"
